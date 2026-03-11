@@ -1,0 +1,123 @@
+backend/
+│
+├── app/
+│
+│   ├── main.py
+│
+│   ├── api/
+│   │
+│   │   └── routes/
+│   │        ├── websocket.py
+│   │        └── health.py
+│
+│   ├── core/
+│   │   ├── config.py
+│   │   └── logger.py
+│
+│   ├── services/
+│   │
+│   │   ├── speech/
+│   │   │   ├── deepgram_stt.py
+│   │   │   └── deepgram_tts.py
+│   │
+│   │   ├── ai/
+│   │   │   └── llm_service.py
+│   │
+│   │   ├── audio/
+│   │   │   └── audio_processor.py
+│   │
+│   │   └── streaming/
+│   │       └── audio_stream_handler.py
+│
+│   ├── models/
+│   │   └── message.py
+│
+│   └── utils/
+│       └── helpers.py
+│
+├── requirements.txt
+└── run.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+frontend/
+├── public/
+│   ├── index.html
+│   └── favicon.ico
+│   └── avatar_assets/      // Static assets for your avatar (e.g., base images, 3D models, textures)
+│       └── default_avatar_idle.png
+│       └── default_avatar_listening.png
+│       └── default_avatar_speaking.png
+│       └── ... (other avatar related files like 3D model .gltf, textures etc.)
+│
+├── src/
+│   ├── App.js              // Main application component, orchestrates top-level layout
+│   ├── index.js            // Entry point for React app
+│   ├── reportWebVitals.js
+│   ├── setupTests.js
+│
+│   ├── assets/
+│   │   ├── images/         // General UI images, icons (e.g., microphone icon, background)
+│   │   │   └── mic_icon.svg
+│   │   │   └── logo.png
+│   │   ├── fonts/          // Custom fonts
+│   │   └── styles/         // Global SCSS variables, mixins (not component-specific)
+│   │       ├── _variables.scss
+│   │       ├── _mixins.scss
+│   │       └── global.scss // Global styles, resets
+│
+│   ├── components/
+│   │   ├── AvatarDisplay/
+│   │   │   ├── AvatarDisplay.js          // Renders the chosen avatar (2D/3D logic)
+│   │   │   └── AvatarDisplay.module.scss // Styles for avatar container
+│   │   │   └── AvatarAnimationManager.js // (Optional) Handles complex animation switching
+│   │   │   └── models/                   // (If using 3D) Holds specific 3D model components
+│   │   │       └── My3DAvatar.js
+│   │   ├── Controls/
+│   │   │   ├── MicButton.js              // The interactive microphone button
+│   │   │   └── MicButton.module.scss
+│   │   │   └── ConnectionStatus.js       // Displays WebSocket connection status
+│   │   │   └── ConnectionStatus.module.scss
+│   │   ├── Visualizers/
+│   │   │   ├── AudioWaveVisualizer.js    // Visualizes audio input/output
+│   │   │   └── AudioWaveVisualizer.module.scss
+│   │   ├── Layout/                     // General layout components (e.g., header, footer)
+│   │   │   ├── Header.js
+│   │   │   └── Footer.js
+│   │   └── UI/                         // Reusable basic UI elements
+│   │       └── Loader.js
+│
+│   ├── hooks/
+│   │   ├── useMicrophoneStream.js        // Manages microphone, audio processing, WebSocket send
+│   │   ├── useWebSocket.js               // Manages WebSocket connection, message handling
+│   │   ├── useAudioPlayback.js           // Handles receiving and playing backend audio
+│   │   ├── useAvatarState.js             // Manages high-level avatar interaction state (idle, listening, speaking)
+│
+│   ├── contexts/
+│   │   └── AppContext.js                 // Centralized global state for the app
+│
+│   ├── services/                       // Abstractions for external APIs or complex logic
+│   │   ├── audioService.js             // Encapsulates Web Audio API complexities
+│   │   └── webSocketService.js         // (Optional) More robust WebSocket wrapper if needed
+│
+│   ├── utils/
+│   │   ├── audioProcessor.js             // Helper functions for audio encoding/decoding
+│   │   ├── constants.js                  // Global constants (e.g., WS_URL, chunk sizes)
+│   │   └── helpers.js                    // General utility functions
+│
+└── package.json
+└── README.md
